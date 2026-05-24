@@ -1,0 +1,25 @@
+
+services:
+  backend:
+    build:
+      context: ./hrms-jwt-complete
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    networks:
+      - hrms-network
+
+  frontend:
+    build:
+      context: ./hrms-frontend
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - hrms-network
+
+networks:
+  hrms-network:
+    driver: bridge
